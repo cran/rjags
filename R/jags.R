@@ -398,8 +398,8 @@ parse.varnames <- function(varnames)
 {
   names <- character(length(varnames))
   lower <- upper <- vector("list", length(varnames))
-  ## Reserved names start with an underscore and are not valid variable names in JAGS
-  isreserved <- grepl("_([a-zA-Z]+)([a-zA-Z0-9]*)_", varnames)
+  ## Reserved names start and end with an underscore. They are not valid variable names in JAGS
+  isreserved <- grepl("^_([a-zA-Z]+)([a-zA-Z0-9\\._]*)_$", varnames)
   for (i in seq(along=varnames)) {
       if (isreserved[i]) {
           names[i] <- varnames[i]
